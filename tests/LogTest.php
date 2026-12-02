@@ -48,15 +48,15 @@ test('page channel', function () {
     @unlink($logfile);
 
     // this will create the file
-    $channel->info('test', [
+    $channel->info('page log smoke test', [
         'title' => $page->title(),
         'page' => $page->id(),
     ]);
 
-    expect($logfile)->toBeFile()
-        // write more to the file
-        ->and($channel->error('a'))->toBeNull()
-        ->and($channel->info('b'))->toBeNull();
+    expect($logfile)->toBeFile();
+    expect(file_get_contents($logfile))
+        ->toContain($page->monologChannel().'.INFO: page log smoke test')
+        ->toContain('{"title":"Home","page":"home"}');
 });
 
 test('default channel', function () {
